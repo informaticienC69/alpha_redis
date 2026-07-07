@@ -1,0 +1,33 @@
+# a-Redis - .gitignore
+# =============================================
+
+# Fichiers compilés
+build/
+*.o
+*.a
+*.out
+*.exe
+
+# Fichiers de débogage
+*.dSYM/
+*.stackdump
+
+# Valgrind
+vgcore.*
+callgrind.out.*
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires d'extraction de documents
+__docx_tmp/
+plan_tmp.zip
+
+# Logs
+*.log
