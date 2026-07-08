@@ -4,27 +4,33 @@
  * École Supérieure Polytechnique de Dakar - DIC1 - Module ASD
  * Projet : a-Redis - Moteur de stockage NoSQL In-Memory
  *
- * Ce fichier sera complété au Jour 2 lors du branchement du CLI
- * sur le moteur. Pour l'instant, il sert de squelette de validation
- * que la fondation compile correctement.
+ * Initialise la table de hachage puis lance la boucle CLI.
+ * La table est libérée proprement avant de quitter (zéro fuite mémoire).
  */
 
 #include <stdio.h>
 #include "common.h"
+#include "table_hachage.h"
+#include "cli.h"
 
 int main(void)
 {
-    printf("a-Redis v%s - Moteur de stockage NoSQL In-Memory\n", AR_VERSION);
-    printf("ESP Dakar - DIC1 - Module ASD\n");
-    printf("--------------------------------------------\n");
-    printf("Fondation OK. Branchement CLI en cours...\n");
+    printf("A-Redis v%s — Moteur de stockage NoSQL In-Memory\n", AR_VERSION);
+    printf("ESP Dakar · DIC1 · Module ASD\n");
+    printf("====================================================\n");
 
-    /*
-     * TODO Jour 2 :
-     *   - Initialiser la table de hachage (Brique 3)
-     *   - Lancer la boucle CLI (Membre 5)
-     *   - Libérer toutes les ressources avant de quitter
-     */
+    /* Initialiser la table de hachage (Brique 3) */
+    TableHachage *table = th_creer(0);
+    if (table == NULL) {
+        fprintf(stderr, "[a-Redis] ERREUR : impossible d'initialiser la table de hachage.\n");
+        return EXIT_FAILURE;
+    }
+
+    /* Lancer la boucle CLI */
+    cli_demarrer(table);
+
+    /* Libérer toutes les ressources avant de quitter */
+    th_liberer(table);
 
     return EXIT_SUCCESS;
 }

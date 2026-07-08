@@ -1,5 +1,5 @@
 /*
- * test_foundation.c - Tests de validation de la fondation (Jour 1)
+ * test_foundation.c - Tests de validation de la fondation
  *
  * Ce programme vérifie que :
  *   1. Les headers incluent correctement
@@ -101,7 +101,7 @@ static void test_ar_assert(void)
 int main(void)
 {
     printf("============================================\n");
-    printf("  a-Redis - Tests de fondation (Jour 1)\n");
+    printf("  a-Redis - Tests de fondation\n");
     printf("============================================\n");
 
     test_status_codes();

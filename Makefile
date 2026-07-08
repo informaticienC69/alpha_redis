@@ -5,8 +5,8 @@
 
 # --- Compilateur et flags ---
 CC      = gcc
-CFLAGS  = -Wall -Wextra -Wpedantic -std=c11 -g -fsanitize=address
-LDFLAGS = -fsanitize=address
+CFLAGS  = -Wall -Wextra -Wpedantic -std=c11 -D_POSIX_C_SOURCE=200809L -g
+LDFLAGS = 
 
 # --- Dossiers ---
 SRC_DIR   = src
